@@ -133,15 +133,15 @@
   <section>
     <h2>About</h2>
     <p>I am a third-year M.Eng. student at Sun Yat-sen University, advised by Prof. Xiaojun Tan. I received my B.Eng. in Intelligence Science and Technology from the same school in 2024.</p>
-    <p>My research is about building driving scenes that autonomous systems can be trained and tested on. I work on three connected steps: <b>reconstructing editable 3D scenes</b> from real sensor data, <b>generating the rare and adverse cases</b> that real data lacks while keeping their 3D labels reliable, and <b>using these scenes to evaluate and improve</b> perception and decision-making.</p>
+    <p>My research investigates <b>controllable visual generation and reliable, verifiable intelligence</b>. I study geometry-conditioned object synthesis for 3D perception, structure-preserving weather editing, and editable Gaussian scenes reconstructed from real sensor observations. I also develop <b>tool-augmented and knowledge-grounded agents</b> that combine multimodal models with explicit constraints, evidence verification, and interactive systems.</p>
   </section>
 
   <section>
     <h2>Research Interests</h2>
     <ul class="interests">
-      <li><b>3D scene reconstruction and editing:</b> Gaussian-based digital twins built from real multi-sensor data, with the metric geometry needed to place and move objects.</li>
-      <li><b>Controllable generation for perception:</b> rare object states and adverse weather whose 3D labels can be checked and trusted.</li>
-      <li><b>Reliable autonomy:</b> stress-testing 3D perception, and LLM-based multi-agent decision-making under explicit safety checks.</li>
+      <li><b>Geometry-consistent generation and editing:</b> reference-guided object synthesis, latent-space weather editing, and structure-aware visual transformations.</li>
+      <li><b>3D perception and editable scene representations:</b> long-tail detection, reliable synthetic supervision, Gaussian reconstruction, and geometry-grounded scene manipulation.</li>
+      <li><b>Grounded multimodal and multi-agent reasoning:</b> tool use, state-driven planning, domain knowledge, evidence attribution, and explicit decision verification.</li>
     </ul>
   </section>
 
@@ -154,7 +154,7 @@
         <h3>RefGeo: Geometry-Consistent Object Synthesis for Monocular 3D Detection</h3>
         <p class="meta"><b>Rourou Chen</b>, Xiangyi Qin, Chenliang Wo, Jinping Wang, Xiaojun Tan<br><span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>, under review · Research: Feb. 2026 – Oct. 2026</p>
         <p class="key"><b>Key problem</b>Rare distance–view configurations are costly to capture, while synthetic targets can drift from their commanded 3D poses and annotations.</p>
-        <p class="desc">RefGeo combines <b>RefGeo-Gen</b>, a reference-guided geometry-consistent synthesis model, with <b>Reliable-Syn</b>, a long-tail augmentation dataset. RefGeo-Gen uses global reference context and pooled patch moments to preserve object appearance while suppressing source-view layout; an overall cuboid token and six projected face tokens encode target-camera perspective. The pipeline selects underrepresented states, filters flawed generations, and recalibrates 3D annotations using a frozen 3D detector.</p>
+        <p class="desc">RefGeo combines <b>RefGeo-Gen</b>, a reference-guided geometry-consistent synthesis model, with <b>Reliable-Syn</b>, a long-tail augmentation dataset. RefGeo-Gen fuses global reference context with pooled patch means and standard deviations to preserve object appearance without inheriting source-view layout. Target-camera geometry is encoded by an overall cuboid token and six face tokens carrying projected geometry and visibility; training progressively introduces larger reference-to-target viewpoint gaps. Reliable-Syn targets sparse class–distance–view states, filters unsuitable generations, and recalibrates their 3D annotations with a frozen detector.</p>
         <p class="desc">We constructed <b>Reliable-Syn</b>, a dataset of <span class="num">22,929</span> augmented images with calibrated 3D annotations, expanding the coverage of sparse states across <span class="num">eight object categories</span> and the dimensions of class, distance, and viewing angle. On <b>nuScenes</b>, FCOS3D jointly fine-tuned on real data and Reliable-Syn improved <b>mAP by <span class="num">1.242</span> points</b> and <b>Rare-5 AP by <span class="num">1.053</span> points</b> over an <b>equal-sized real-data retraining baseline</b>. Compared with conventional <b>2D Copy-Paste</b> augmentation, it improved mAP and Rare-5 AP by <span class="num">1.074</span> and <span class="num">1.261</span> points, respectively.</p>
       </div>
     </div>
@@ -166,39 +166,39 @@
     <a class="teaser" href="geoweatheredit.webp" target="_blank" rel="noopener"><img src="geoweatheredit.webp" alt="A construction-zone driving scene shown as the source image and with snow, rain, and fog edits" loading="lazy"></a>
     <div class="item full">
       <div>
-        <h3>GeoWeatherEdit: Geometry-First Adverse-Weather Augmentation</h3>
+        <h3>GeoWeatherEdit: Geometry-Consistent Compositing and Observation-Constrained Weather Editing</h3>
         <p class="meta">May 2026 – present · ongoing research</p>
-        <p class="key"><b>Key problem</b>Adverse-weather generation should change weather appearance without corrupting scene geometry, object outlines, or existing 3D labels.</p>
-        <p class="desc">GeoWeatherEdit separates geometry construction from appearance transfer. It builds reusable object instances from SAM3D assets, screens them for quality, and enforces road placement, ground contact, occupancy, collision, and visibility constraints before compositing them into driving scenes. A training-free, one-step ChordEdit diffusion process then transfers snow, rain, or fog appearance without fine-tuning the base model. In an initial comparison across five driving scenes and three weather types, GeoWeatherEdit achieved the best background structure preservation (<span class="num">Edge F1 0.531</span>) and tied for the highest CLIP-direction alignment (<span class="num">0.162</span>). Instance-edge preservation remains a trade-off, and larger-scale ablations and downstream 3D-detection evaluation are ongoing.</p>
+        <p class="key"><b>Key problem</b>Weather edits should produce recognizable adverse conditions while preserving the scene structure and object evidence required by perception tasks.</p>
+        <p class="desc">GeoWeatherEdit first constructs geometry-consistent driving images from quality-screened <b>SAM3D</b> instances using 3D boxes, road regions, ground contact, occupancy, collision, and visibility constraints. For weather transfer, training-free <b>ChordEdit</b> supplies a one-step latent editing direction. I define a differentiable visual observation using frozen <b>DINOv2</b> features pooled over protected regions after weather-conditioned cleanup and VAE decoding. A <b>Jacobian null-space projection</b> removes the part of the update that changes this observation to first order, followed by a <b>Newton-style correction</b> for residual drift after the finite update. Preliminary comparisons show the strongest background-edge preservation among the evaluated weather-editing approaches while producing rain, snow, and fog variations.</p>
       </div>
     </div>
 
     <a class="teaser" href="sensor2twin.png" target="_blank" rel="noopener"><img src="sensor2twin.png" alt="Sensor-to-Twin pipeline: (1) multi-source scene reconstruction from self-collected RGB, LiDAR and UAV data into HorizonGS, Street Gaussians and 3DGS scenes; (2) hierarchical multi-agent planning with a task planner, camera, removal, asset and motion agents over a shared scene state; (3) backend-agnostic hybrid rendering with scene, deletion, foreground and weather agents; (4) controllable scenario synthesis: adding an SUV, rain, snow and fog, and left, front and right camera views" loading="lazy"></a>
     <div class="item full">
       <div>
-        <h3>Sensor-to-Twin: Editable Traffic Digital Twins from Real Multi-Sensor Data</h3>
-        <p class="meta">Sep. 2024 – Sep. 2026 · Shenzhen-funded virtual–real driving-scene research</p>
-        <p class="key"><b>Key problem</b>A Gaussian reconstruction can look photorealistic yet lack the metric scale and scene structure needed to place and move objects in it.</p>
-        <p class="desc">This project turns self-collected multi-view RGB and LiDAR observations into editable driving-scene prototypes using 3DGS, Street Gaussians, and HorizonGS-style backends. I handled camera and LiDAR calibration, COLMAP poses, dynamic-object masks, 3D boxes, and road geometry; the pipeline also identified an approximately <span class="num">90 ms</span> camera–LiDAR timing offset that contributed to reconstruction artifacts. I designed our <b>ProjectManager</b> task orchestration, shared <b>Scene State</b>, and geometry-constrained execution modules to translate language requests into vehicle insertion, visual removal, trajectory changes, and viewpoint edits. Gaussian backgrounds are combined with explicit vehicle assets rendered in Blender, while removals use image/video inpainting. Vehicle insertion and visual removal were demonstrated on public Waymo scenes, with further local road-map, multi-camera, and weather-editing prototypes. Global metric-scale alignment and cross-frame consistency remain areas for further improvement.</p>
+        <h3>Sensor-to-Twin: Language-Driven Editing of Real-World Gaussian Driving Scenes</h3>
+        <p class="meta">Sep. 2024 – Sep. 2026 · Shenzhen municipal virtual–real driving-scene research project</p>
+        <p class="key"><b>Key problem</b>Photorealistic reconstruction alone does not provide the object state, spatial constraints, or executable operations needed for controllable scene editing.</p>
+        <p class="desc">Within a Shenzhen municipal research effort on virtual–real driving-scene libraries, I developed multi-source data preparation and editable-scene components using RGB, LiDAR, and UAV imagery from different settings. The pipeline handles sensor calibration, <b>COLMAP</b> poses, dynamic-object masks, 3D boxes, and local road geometry, with background reconstruction through <b>3DGS, Street Gaussians, and HorizonGS-style</b> interfaces. I independently designed <b>ProjectManager</b> to decompose language instructions into ordered insert, remove, camera, and motion operations; a shared <b>Scene State</b> maintains objects, camera poses, trajectories, and edit history. Road placement, projection, visibility, and collision checks constrain execution, while Gaussian backgrounds, Blender vehicle rendering, and mask-based inpainting produce edited frames. The resulting prototype supports staged demonstrations of vehicle insertion and visual removal on Waymo scenes, along with weather and multi-camera variations.</p>
       </div>
     </div>
 
     <a class="teaser" href="merge_pipeline.png" target="_blank" rel="noopener"><img src="merge_pipeline.png" alt="Pipeline: (a) traffic environment, (b) priority queue and tool-based observation, (c) LLM planning, (d) safety evaluation with trajectory conflict checks, (e) joint action execution" loading="lazy"></a>
     <div class="item full">
       <div>
-        <h3>LLM-Based Cooperative Decision-Making for Highway On-Ramp Merging</h3>
-        <p class="meta">Jun. 2025 · Independent project, Multi-Agent Systems course</p>
-        <p class="key"><b>Key problem</b>An LLM can propose sensible driving actions, but in a multi-vehicle merge it needs real traffic information and a hard safety check before it acts.</p>
-        <p class="desc">The project builds an on-ramp merge in HighwayEnv with connected and human-driven vehicles at 25%, 50%, and 75% connected-vehicle penetration. Connected vehicles decide in priority order. Each runs an LLM agent that queries legal actions, reachable lanes, nearby vehicles, and trajectory conflicts through tools, keeps the first action that passes rule and conflict checks, and shares it as an intent with the vehicles that decide next. In an 8-vehicle scenario it achieved a higher merge success rate than rule-based, virtual-queue, and game-theoretic baselines, with no potential conflicts, and every vehicle merged successfully at all three penetration rates.</p>
+        <h3>Safety-Constrained LLM Agents for Cooperative Highway On-Ramp Merging</h3>
+        <p class="meta">Jun. 2025 · Independent research and development, Multi-Agent Systems course</p>
+        <p class="key"><b>Key problem</b>Highway merging in mixed connected and human-driven traffic requires coordinated decisions grounded in current observations, legal actions, and trajectory safety checks.</p>
+        <p class="desc">I independently developed a tool-augmented multi-agent driving workflow in <b>HighwayEnv</b>, combining LLM-controlled connected automated vehicles (CAVs) with IDM-simulated human-driven vehicles (HDVs). A priority queue coordinates ramp vehicles, mainline vehicles near the merge, and other traffic. Each CAV agent queries four environment tools—<b>legal actions, reachable lanes, nearby vehicles, and predicted trajectory conflicts</b>—then ranks candidate actions, applies rule and conflict checks, and shares its accepted intention with later agents. Joint execution updates the traffic state for the next decision cycle. In the reported eight-vehicle experiments at <b>25%, 50%, and 75%</b> CAV penetration, all groups achieved <b>100% merging success</b> with <b>zero potential conflicts under a 5 m distance threshold</b>.</p>
       </div>
     </div>
 
     <div class="item full">
       <div>
-        <h3>Knowledge-Driven Multimodal Agent for Power Equipment Inspection</h3>
-        <p class="meta">Oct. 2026 – Nov. 2026 · Independently developed subtask within a China Southern Power Grid research collaboration</p>
-        <p class="key"><b>Key problem</b>Inspection photos can be incomplete or ambiguous: a model must distinguish visible evidence from missing evidence, apply device-specific rules, and avoid unsupported fault diagnoses.</p>
-        <p class="desc">I developed a multimodal inspection agent that integrates visual understanding, domain knowledge, and state-driven workflow orchestration for power equipment inspection. Built on <b>Qwen3-VL-8B-Instruct</b>, the system employs a two-stage reasoning framework for image quality assessment, component localization, and anomaly diagnosis. It dynamically guides evidence collection, selects applicable inspection rules, and validates diagnostic findings against visual evidence. By combining multimodal reasoning with deterministic verification and human-in-the-loop review, the system improves diagnostic reliability, interpretability, and traceability. On a fixed development dataset covering eight inspection categories and 225 scored records, the optimized pipeline achieved <span class="num">96.0% precision</span> and <span class="num">82.05% end-to-end recall</span>. These are same-set development results, not independent test-set or production metrics.</p>
+        <h3>Knowledge-Driven Multimodal Agent and Interactive Workspace for Power Inspection</h3>
+        <p class="meta">Oct. 2026 – Nov. 2026 · Independent Agent and application development within a China Southern Power Grid research collaboration</p>
+        <p class="key"><b>Key problem</b>Power inspection requires reasoning from incomplete visual evidence, aligning observations with device-specific rules, and making findings traceable to the supporting images.</p>
+        <p class="desc">I independently developed both a knowledge-driven multimodal <b>Workflow Agent</b> and an interactive inspection workspace for a China Southern Power Grid research project. The shared <b>Qwen3-VL-8B-Instruct</b> model performs two-stage reasoning: visual precheck identifies image quality, equipment identity, and visible components to guide evidence collection; rule-grounded diagnosis selects applicable domain knowledge and produces image-linked findings. Deterministic checks validate rule slots, component attribution, negation, counterevidence, and cross-image consistency. Built with <b>React, FastAPI, Pydantic, and SQLite</b>, the workspace supports inspection planning, evidence submission, explainable diagnosis, human review, and model evaluation through six inspection APIs. Against a direct-prompt diagnostic baseline on eight categories and 225 scored development records, precision improved from <b>85.07% to 96.00%</b>, end-to-end recall from <b>48.72% to 82.05%</b>, and false-positive events decreased from <b>10 to 4</b>.</p>
         <div class="tags" aria-label="Project keywords">
           <span>Multimodal Agents</span>
           <span>Vision-Language Models</span>
@@ -225,10 +225,10 @@
 
   <section>
     <h2>Beyond Research</h2>
-    <p>I play on the Sun Yat-sen University women's volleyball team: two-time champion of the Guangdong Provincial University Games (2021, 2025), Guangdong Provincial League Division A champion (2024), and National University League runner-up (2025). I also serve as deputy head of refereeing for the SYSU Shenzhen Volleyball Association.</p>
+    <p>I play on the Sun Yat-sen University women's volleyball team: two-time champion of the Guangdong Provincial University Games (2021, 2025), Guangdong Provincial League Division A champion (2024, 2026), and National University League runner-up (2025). I also serve as deputy head of refereeing for the SYSU Shenzhen Volleyball Association.</p>
   </section>
 
-  <footer>Last updated: December 23, 2026</footer>
+  <footer>Last updated: December 24, 2026</footer>
 </div>
 </body>
 </html>
