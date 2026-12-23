@@ -174,13 +174,17 @@
       </div>
     </div>
 
-    <a class="teaser" href="sensor2twin.png" target="_blank" rel="noopener"><img src="sensor2twin.png" alt="Sensor-to-Twin pipeline: (1) multi-source scene reconstruction from self-collected RGB, LiDAR and UAV data into HorizonGS, Street Gaussians and 3DGS scenes; (2) hierarchical multi-agent planning with a task planner, camera, removal, asset and motion agents over a shared scene state; (3) backend-agnostic hybrid rendering with scene, deletion, foreground and weather agents; (4) controllable scenario synthesis: adding an SUV, rain, snow and fog, and left, front and right camera views" loading="lazy"></a>
+    <a class="teaser" href="sensor2twin.png" target="_blank" rel="noopener"><img src="sensor2twin.png" alt="Real-world driving-scene editing pipeline: multi-source RGB, LiDAR and UAV inputs, Gaussian scene backends, hierarchical agents with shared scene state, geometry checks, and hybrid rendering" loading="lazy"></a>
     <div class="item full">
       <div>
-        <h3>Sensor-to-Twin: Editable Traffic Digital Twins from Real Multi-Sensor Data</h3>
-        <p class="meta">Sep. 2024 – Sep. 2026 · Shenzhen-funded virtual–real driving-scene research</p>
-        <p class="key"><b>Key problem</b>A Gaussian reconstruction can look photorealistic yet lack the metric scale and scene structure needed to place and move objects in it.</p>
-        <p class="desc">This project turns self-collected multi-view RGB and LiDAR observations into editable driving-scene prototypes using 3DGS, Street Gaussians, and HorizonGS-style backends. I handled camera and LiDAR calibration, COLMAP poses, dynamic-object masks, 3D boxes, and road geometry; the pipeline also identified an approximately <span class="num">90 ms</span> camera–LiDAR timing offset that contributed to reconstruction artifacts. I designed our <b>ProjectManager</b> task orchestration, shared <b>Scene State</b>, and geometry-constrained execution modules to translate language requests into vehicle insertion, visual removal, trajectory changes, and viewpoint edits. Gaussian backgrounds are combined with explicit vehicle assets rendered in Blender, while removals use image/video inpainting. Vehicle insertion and visual removal were demonstrated on public Waymo scenes, with further local road-map, multi-camera, and weather-editing prototypes. Global metric-scale alignment and cross-frame consistency remain areas for further improvement.</p>
+        <h3>LLM Multi-Agent-Driven Controllable Editing of Real-World Driving Scenes</h3>
+        <p class="meta">Sep. 2024 – Sep. 2026 · Research associated with a Shenzhen municipal major science-and-technology project</p>
+        <p class="key"><b>Project background</b>As part of virtual–real driving-scene-library research, this project reconstructs real-road multi-source observations into editable Gaussian digital twins for controlled changes to traffic participants, viewpoints, and weather.</p>
+        <p class="key"><b>My role</b>I worked on multi-source data processing and Gaussian backend integration, and independently designed the ProjectManager, multi-agent workflow orchestration, shared Scene State, geometry-constrained execution, and hybrid rendering pipeline.</p>
+        <p class="desc"><b>Multi-Source Data and Editable Gaussian Scenes (3DGS / StreetGS / HGS).</b> I organized RGB and LiDAR recordings together with UAV imagery from separate scene configurations, processed sensor calibration, COLMAP camera poses, dynamic-object masks, and 3D bounding-box annotations, and adapted reconstruction/rendering interfaces for 3DGS, Street Gaussians, and HGS. A local road map built with inverse perspective mapping (IPM) supported coordinate alignment for object editing.</p>
+        <p class="desc"><b>Hierarchical Agent Planning and State-Driven Execution (ProjectManager / Scene State).</b> I built our ProjectManager to interpret natural-language requests for object insertion, visual removal, viewpoint switching, restoration, and modifications, then orchestrate Camera, Removal, Asset, and Motion agents in dependency order. A shared Scene State tracks cameras, vehicles, coordinate transforms, and trajectories, while deterministic road-placement, camera-projection, visibility, and collision checks constrain the actions rather than asking the LLM to directly invent precise 3D coordinates.</p>
+        <p class="desc"><b>Backend-Agnostic Hybrid Rendering and Controllable Outputs (Gaussian / Blender / Weather).</b> Gaussian backends render realistic scene backgrounds; the removal pipeline applies masks and inpainting for visual object removal, while Blender renders inserted 3D vehicle assets. The system also integrates weather-background editing and particle effects and organizes left, front, and right camera views.</p>
+        <p class="key"><b>Deliverables</b>A controllable editing prototype spanning multi-source reconstruction, language planning, agent execution, and hybrid rendering, with phased demonstrations of vehicle insertion and visual removal on public Waymo scenes, snow/rain/fog variants, and multi-camera outputs. These were demonstrated across different scenes and development stages, not claimed as one fully benchmarked end-to-end system.</p>
       </div>
     </div>
 
@@ -194,6 +198,9 @@
       </div>
     </div>
 
+    <!-- The image is already in starsas/starsas.github.io at repository root.
+         Keep agent_flow.png beside this index.html when publishing. -->
+    <a class="teaser" href="agent_flow.png" target="_blank" rel="noopener"><img src="agent_flow.png" alt="Knowledge-driven multimodal power-equipment inspection agent workflow: Qwen3-VL image precheck, evidence-based retake or supplementary photo routing, domain-rule selection, evidence-grounded diagnosis, deterministic validation, and human review" loading="lazy"></a>
     <div class="item full">
       <div>
         <h3>Knowledge-Driven Multimodal Agent for Power Equipment Inspection</h3>
