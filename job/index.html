@@ -177,27 +177,29 @@
     .project-card { padding: 16px 16px 19px; margin: 14px 0 24px; border-radius: 10px; }
     .project-card .teaser { margin-bottom: 14px; }
   }
+
+  /* 下载简历是唯一的主要操作，保留轻量边框而非醒目的大色块。 */
+  .links a[href$="Resume_CN.pdf"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .interests li { line-height: 1.75; }
+  #interests .interests b { color: var(--text); }
+  @media (max-width: 640px) { .links { gap: 8px; } .interests li { font-size: 15px; } }
 </style>
 </head>
 <body><div class="wrap">
 <header><div>
 <h1>陈柔柔<span class="cn">Rourou Chen</span></h1>
 <p class="role">中山大学 · 2027 届电子信息硕士<br/>求职方向：计算机视觉 / 生成式 AI / 多模态 Agent / AI 应用研发</p>
-<div class="links"><a href="mailto:chenrr27@mail2.sysu.edu.cn">电子邮箱</a></div>
+<div class="links"><a href="mailto:chenrr27@mail2.sysu.edu.cn">电子邮箱</a><a download="陈柔柔_2027届中文求职简历.pdf" href="Resume_CN.pdf">下载中文简历</a></div>
 </div></header>
 <section id="about">
 <h2>关于我</h2>
-<p>我目前就读于<strong>中山大学智能工程学院</strong>，硕士专业为电子信息，预计 2027 年 6 月毕业；2024 年本科毕业于中山大学智能科学与技术专业。</p>
-<p>主要从事<strong>生成式视觉、几何可控场景生成和多模态智能体研发</strong>。科研工作包括面向单目 3D 检测的长尾目标合成（<strong>RefGeo</strong>）、恶劣天气数据增强（<strong>GeoWeatherEdit</strong>）和安全约束多智能体驾驶决策；应用研发涉及电力设备多模态诊断 Agent 与真实道路 Gaussian 场景可控编辑，覆盖算法设计、3D 几何、工作流编排、可靠性评测及工程集成。</p>
-<p class="callout">正在寻找<strong>2027 届全职岗位</strong>，重点关注<strong>计算机视觉算法、AIGC、视觉语言模型、多模态 Agent 和 AI 应用研发</strong>方向。</p>
+<p><strong>中山大学2027届电子信息硕士</strong>，主要从事<strong>生成式视觉、多模态 Agent 与三维场景可控生成</strong>研究。</p>
+<p>具备从<strong>参考引导生成、三维几何控制、合成数据构建与模型评测</strong>，到<strong>多模态 Agent 工作流、领域规则推理和业务 API 开发</strong>的研发经验。参与深圳市科技重大专项相关场景编辑研发及南方电网合作课题，能够将算法方法实现为可运行、可验证的系统。</p>
+<p class="callout">正在寻找<strong>2027届全职岗位</strong>，重点关注<strong>计算机视觉算法、AIGC、多模态 Agent 与 AI 应用研发</strong>。</p>
 </section>
 <section id="interests">
-<h2>研究与技术方向</h2>
-<ul class="interests">
-<li><b>生成式视觉与三维感知：</b>参考图像引导生成、三维几何条件控制、长尾数据增强和检测器评估。</li>
-<li><b>多模态 Agent 与 AI 应用：</b>视觉语言模型、领域知识约束、状态驱动工作流、证据归因和业务接口。</li>
-<li><b>真实场景重建与可控编辑：</b>3D Gaussian Splatting、多传感器数据处理、几何约束执行及混合渲染。</li>
-</ul>
+<h2>核心技术能力</h2>
+<ul class="interests"><li><b>生成式视觉与三维感知：</b>Python、PyTorch、Diffusers、SAM3D、DINOv2、MMDetection3D、FCOS3D、OpenCV、COLMAP；参考引导生成、几何条件控制与检测评测。</li><li><b>多模态 Agent 与 AI 应用：</b>Qwen3-VL-8B、LLM 工具调用、Workflow Agent、结构化规则推理、FastAPI、Pydantic、SQLite；证据路由与校验。</li><li><b>三维系统与仿真：</b>3DGS、StreetGS、HGS、Open3D、Blender、HighwayEnv；多传感器数据处理、相机投影、坐标对齐与混合渲染。</li></ul>
 </section>
 <section id="research">
 <h2>学术研究与论文成果</h2>
@@ -213,35 +215,32 @@
 </ol>
 <p class="project-outcome"><span class="field">实验成果</span>构建包含 <b>22,929 张增强图像及校准三维标注</b>的 Reliable-Syn，覆盖 8 类目标的稀疏状态。在 nuScenes 上，真实数据与 Reliable-Syn 联合微调 FCOS3D，相较于<b>等量真实数据重训练</b>，mAP / Rare-5 AP 分别提高 <b>1.242 / 1.053</b> 个百分点；相较于<b>二维 Copy-Paste</b>，分别提高 <b>1.074 / 1.261</b> 个百分点。</p>
 </div></div></article>
-
 <article class="project-card research-card"><a class="teaser" href="../geoweatheredit.webp" rel="noopener" target="_blank"><img alt="GeoWeatherEdit 在自动驾驶场景下生成的雪、雨、雾图像对比" loading="lazy" src="../geoweatheredit.webp"/></a><div class="item full research-item" id="geoweatheredit"><div>
 <h3>GeoWeatherEdit：几何一致实例合成与单步恶劣天气编辑</h3>
 <p class="meta">独立研究 · 2026.05—至今</p>
 <p class="project-line"><span class="field">研究问题</span>扩散天气编辑要让雨、雪、雾变化足够明显，同时避免车辆轮廓、道路边缘及关键视觉结构随生成方向发生漂移；单纯降低编辑强度又容易削弱天气效果。</p>
-<p class="project-line"><span class="field">方法与贡献</span>研究几何一致实例构造与单步天气迁移，并进一步设计<b>基于视觉观测的 Jacobian 零空间投影 + Newton-style Correction</b>，在潜空间选择性约束影响场景结构的编辑分量。</p>
+<p class="project-line"><span class="field">方法与贡献</span>提出<strong>几何一致实例构造与结构约束天气编辑相结合的两阶段生成框架</strong>：先利用 SAM3D 与三维场景约束构造位置、尺度和标注可靠的合成输入，再针对 ChordEdit 天气迁移中的结构漂移，设计<strong>DINOv2 视觉观测、Jacobian 零空间投影与 Newton 残差修正</strong>，在产生天气变化的同时抑制关键视觉结构偏移。</p>
 <ol class="project-steps">
 <li><b>几何一致场景输入：</b>使用 SAM3D 整理车辆、路障等可复用实例，结合 3D Box、地面接触、道路/BEV 占用、遮挡与投影可见性构建几何合理的合成场景，作为天气增强的数据基础。</li>
 <li><b>单步编辑与可微视觉观测：</b>利用 ChordEdit 获取潜空间天气方向 <b>u</b>；将目标天气 Cleanup、VAE 解码和<b>冻结 DINOv2-Large</b> 串成观测链，在保护 Mask 内池化视觉特征，并以固定投影压缩为 <b>4 维结构观测 G(z)</b>。</li>
 <li><b>Jacobian 零空间投影：</b>计算观测对潜变量的 Jacobian，用 Moore–Penrose 伪逆去除 <b>u</b> 中引起保护特征一阶变化的分量，保留更符合结构约束的天气更新方向，而非整体降低生成强度。</li>
 <li><b>Newton 式残差修正：</b>针对 Cleanup 和 VAE 解码的非线性，在有限步更新后测量观测残差，重新计算局部 Jacobian 并执行一次最小范数补偿，得到修正潜变量后生成最终天气图像。</li>
 </ol>
-<p class="project-outcome"><span class="field">实验成果</span>完成<b>3 个机制可视化案例</b>及<b>约 150 个驾驶场景</b>的初步对照，Jacobian–Newton 方法在所比较方案中取得最佳背景边缘保持表现；在独立整理的<b>5 场景 × 3 天气</b>细分对照中，背景 Edge F1 为 <b>0.531</b>（组内最高），CLIP Direction 为 <b>0.162</b>（并列最高）。</p>
+<p class="project-outcome"><span class="field">实验成果</span>在恶劣天气编辑的初步对照中，<b>Jacobian–Newton 方法取得最佳背景边缘保持表现</b>，在实现雨、雪、雾天气变化的同时，更好地保留道路边界和场景背景结构，兼顾<b>天气生成效果与视觉结构一致性</b>。</p>
 </div></div></article>
-
 <article class="project-card research-card"><a class="teaser" href="../merge_pipeline.png" rel="noopener" target="_blank"><img alt="LLM 多智能体匝道合流：环境感知工具、优先级规划、轨迹冲突校验和联合执行" loading="lazy" src="../merge_pipeline.png"/></a><div class="item full research-item" id="cooperative-driving"><div>
 <h3>安全约束 LLM 多智能体协同驾驶决策</h3>
 <p class="meta">独立研发 · 多智能体系统课程研究 · 2025.06</p>
 <p class="project-line"><span class="field">研究问题</span>高速匝道合流中，多辆网联自动驾驶车（CAV）与人驾车（HDV）竞争有限的合流间隙；各车独立生成动作容易忽略实时交通状态、协同意图和轨迹冲突。</p>
-<p class="project-line"><span class="field">方法与贡献</span>独立设计<b>工具增强的 LLM 多车协同决策闭环</b>，负责 Prompt 与环境工具、优先级调度、CAV 意图共享和规则/预测轨迹检查，将语言决策转化为可执行的驾驶动作。</p>
+<p class="project-line"><span class="field">方法与贡献</span>独立设计<strong>工具增强、优先级协同与显式安全校验相结合的 LLM 多车决策框架</strong>，使网联车辆利用实时环境工具生成候选动作，并通过意图共享及确定性规则/轨迹检查形成可执行的协同决策闭环。</p>
 <ol class="project-steps">
 <li><b>混合交通建模：</b>基于 HighwayEnv 构建<b>两条主路车道 + 一条合流匝道</b>的 8 车场景；CAV 由 LLM Agent 控制，HDV 使用 IDM 跟驰模型，设置 <b>25% / 50% / 75%</b> 的 CAV 渗透率。</li>
 <li><b>环境工具增强推理：</b>为 LLM 设计<b>合法动作查询、可达车道判断、邻车状态感知、预测轨迹冲突检查</b>四类工具，按“动作可用性 → 车道可达性 → 周围车辆 → 轨迹冲突”的顺序提供实时决策依据。</li>
 <li><b>优先级协同与意图共享：</b>构建<b>匝道 CAV → 合流区主路 CAV → 其他 CAV</b>的顺序决策队列；将已确认的动作意图传递给后续 Agent，帮助其他车辆预留间隙并减少相互矛盾的操作。</li>
 <li><b>候选动作验证与联合执行：</b>LLM 排序加速、减速、保持及变道等候选动作，依次进行交通规则和轨迹冲突检查，选取首个可执行动作；联合执行后更新环境状态并进入下一轮决策。例如检测匝道车辆接近后，评估 <b>LANE_LEFT</b>、检查冲突并共享让行意图。</li>
 </ol>
-<p class="project-outcome"><span class="field">实验结果</span>完成与规则控制、虚拟队列及博弈论策略的仿真对照；在<b>8 车、三种 CAV 渗透率</b>的测试配置下，均实现 <b>100% 合流成功率</b>，以<b>5 米车间距离阈值</b>统计的潜在冲突事件为 <b>0</b>。</p>
+<p class="project-outcome"><span class="field">实验结果</span>在 HighwayEnv 混合交通仿真中，与规则控制、虚拟队列和博弈论策略开展对照；在<strong>8 车、三种 CAV 渗透率</strong>的测试配置下均实现 <strong>100% 合流成功率</strong>，按<strong>5 米车间距离阈值</strong>统计的潜在冲突事件为 <strong>0</strong>，体现了工具增强与协同约束机制在匝道合流决策中的作用。</p>
 </div></div></article>
-
 </section>
 <section id="engineering">
 <h2>重点项目经历</h2>
@@ -249,31 +248,27 @@
 <h3>LLM 多 Agent 驱动的真实道路可控场景编辑系统</h3>
 <p class="meta">2024.09—2026.09 · 深圳市科技重大专项相关研发</p>
 <p class="project-line"><span class="field">项目背景</span>面向深圳市科技重大专项相关虚实场景库研发，将真实道路多源观测重建为可编辑的 Gaussian 数字孪生场景，用于生成可控的交通参与者、视角及天气变化。</p>
-<p class="project-line"><span class="field">本人职责</span>负责多源数据处理、Gaussian 后端适配、ProjectManager 与多 Agent 编排、共享 Scene State、几何执行和混合渲染，打通自然语言指令到多视角编辑结果的技术链路。</p>
+<p class="project-line"><span class="field">本人职责</span><strong>自主设计 ProjectManager 与多 Agent 场景编辑框架</strong>，将自然语言转换为具备依赖顺序的结构化编辑任务；基于共享 Scene State 组织对象、相机和轨迹状态，并负责多源数据接入、Gaussian 后端适配、几何约束执行及混合渲染。</p>
 <ol class="project-steps">
 <li><b>多源数据处理与重建：</b>整理自采 RGB、LiDAR 及不同场景的 UAV 影像，完成标定、COLMAP 位姿、动态目标 Mask 和 3D Box 标注；适配 <b>3DGS / StreetGS / HGS</b>，通过 IPM 局部道路地图辅助编辑空间对齐。</li>
 <li><b>分层 Agent 任务编排：</b><b>自主设计 ProjectManager</b>，将插入、移除、视角切换、恢复和修改等语言操作结构化，协调 Camera、Removal、Asset、Motion 等 Agent 按依赖顺序执行。</li>
 <li><b>共享状态与几何约束：</b>以 <b>Scene State</b> 统一维护相机、车辆、坐标、轨迹及编辑历史；通过道路候选落点、相机投影、可见性和碰撞检查约束操作。</li>
-<li><b>后端无关混合渲染：</b>Gaussian 后端生成真实背景，Mask + Inpainting 实现目标视觉移除，Blender 渲染新增车辆，并集成天气背景编辑、粒子效果和左/中/右多相机输出。</li>
+<li><b>多后端适配与混合渲染：</b>Gaussian 后端生成真实背景，Mask + Inpainting 实现目标视觉移除，Blender 渲染新增车辆，并集成天气背景编辑、粒子效果和左/中/右多相机输出。</li>
 </ol>
 <p class="project-outcome"><span class="field">交付成果</span>交付覆盖<b>多源重建 → 语言规划 → 分层执行 → 混合渲染</b>的可控场景编辑原型，完成公开 Waymo 场景车辆插入/视觉删除、雨雪雾变体及多视角阶段性演示。</p>
-</div></div></article><article class="project-card project-practice-card"><a class="teaser" href="../agent_flow.png" rel="noopener" target="_blank"><img alt="南方电网多模态检查 Agent 流程：Qwen3-VL 预检、证据路由、领域规则诊断、可信校验及人工复核" loading="lazy" src="../agent_flow.png"/></a><div class="item full applied-item" id="power-inspection"><div>
-<h3>南方电网合作课题｜电力现场知识驱动多模态诊断 Agent（子任务）</h3>
-<p class="meta">2026.10—2026.11 · 南方电网合作课题 · 子任务独立研发</p>
-<p class="project-line"><span class="field">项目背景</span>围绕电力用户智能用电检查任务二，针对现场照片拍摄不完整、设备部件混淆及缺乏规则依据导致的隐患误报，研发基于视觉证据的智能检查流程。</p>
-<p class="project-line"><span class="field">本人职责</span>独立研发现场图片隐患识别 Agent 子任务，负责视觉语言模型预检、知识驱动诊断、证据一致性校验、评测优化和业务 API 集成。</p>
-<ol class="project-steps">
-<li><b>视觉预检与证据路由：</b>基于 <b>Qwen3-VL-8B-Instruct</b> 判断图像质量、设备归属与可见部件，按证据情况动态选择重拍、补拍或进入适用规则诊断。</li>
-<li><b>知识增强诊断：</b>建立“设备—检查类别—可见部件—异常规则”映射，根据当前证据动态筛选检查规则，并生成结构化事实与异常判断。</li>
-<li><b>证据校验与复核：</b>结合 Pydantic Schema、规则槽白名单、部件归属、否定/反证及逐图引用进行确定性校验，合并重复异常并保留人工复核入口。</li>
-<li><b>工作流与服务交付：</b>使用 FastAPI、SQLite 管理预检快照、版本、诊断记录与复核状态，实现 <b>6 个业务 API</b>，支持可追溯诊断结果和导出。</li>
-</ol>
-<p class="project-outcome"><span class="field">交付成果</span>交付电力现场多模态诊断 Agent 及 6 个业务接口。与<b>纯 Prompt 诊断方案</b>相比，在 8 类检查、225 条计分记录的固定评测集上，Precision 从 <b>85.07% 提升至 96.00%</b>，端到端 Recall 从 <b>48.72% 提升至 82.05%</b>，误报事件从 <b>10 降至 4</b>。</p>
-<div aria-label="项目技术标签" class="tags"><span>Qwen3-VL</span><span>Workflow Agent</span><span>领域知识增强</span><span>证据校验</span><span>FastAPI</span><span>工业 AI</span></div>
-</div></div></article>
-
-
-
+</div></div></article><article class="project-card project-practice-card">
+  <a class="teaser" href="../agent_flow.png" rel="noopener" target="_blank">
+    <img alt="知识驱动的多模态智能用检 Agent 流程图：双阶段视觉推理、规则约束与人工复核" loading="lazy" src="../agent_flow.png"/>
+  </a>
+  <div class="item full applied-item" id="power-inspection"><div>
+    <h3>南方电网科技项目——知识驱动的多模态智能用检 Agent</h3>
+    <p class="meta">2026.10—2026.11 · 核心 Agent 算法与 React 智能用检工作台独立开发</p>
+    <p class="project-line"><span class="field">项目背景</span>面向南方电网电力设备巡检与用户自主检查场景，针对传统人工检查效率低、专业经验依赖强、工业异常样本稀缺及通用多模态大模型易产生视觉幻觉等问题，开展融合多模态大模型与领域专业知识的智能诊断技术研究。</p>
+    <p class="project-line"><span class="field">算法设计</span><strong>独立设计并实现基于 Qwen3-VL-8B-Instruct 的知识驱动多模态 Workflow Agent</strong>，融合双阶段视觉推理、动态任务编排、领域规则检索与确定性校验，实现从图片质量与部件识别、动态取证引导到专业隐患诊断的完整流程。通过<strong>逐图证据归因、多图结果聚合、语义冲突检查和结构化输出验证</strong>提高诊断可靠性；在覆盖 8 类检查、225 条计分记录的固定开发集上，Precision 由 <strong>85.07% 提升至 96.00%</strong>，端到端 Recall 由 <strong>48.72% 提升至 82.05%</strong>，误报数量减少 <strong>60%</strong>。</p>
+    <p class="project-line"><span class="field">系统落地</span><strong>独立开发基于 React、FastAPI 和 SQLite 的交互式电力智能用检与多模态诊断工作台</strong>，将 Agent 算法转化为可视化、可交互的应用。系统集成上下文感知检查任务生成、多模态证据采集、动态检查引导、可解释智能研判、人工复核与模型评测，并通过 <strong>6 个图片检查 API</strong> 串联预检、诊断、复核及报告导出，形成业务检查、AI 辅助诊断、人工反馈和算法迭代的完整工作流。</p>
+    <div class="tags" aria-label="项目技术标签"><span>Qwen3-VL</span><span>Workflow Agent</span><span>知识增强</span><span>证据校验</span><span>React</span><span>FastAPI</span><span>SQLite</span></div>
+  </div></div>
+</article>
 </section>
 <section id="education">
 <h2>教育背景</h2>
