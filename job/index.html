@@ -18,6 +18,8 @@
     --accent: #1f5f8b;
     --accent-soft: #e8f0f6;
     --tag: #f1eee7;
+    --project-bg: #ffffff;
+    --project-border: #d9e0df;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -28,6 +30,8 @@
       --accent: #7fb6dc;
       --accent-soft: #1d2a35;
       --tag: #22262b;
+      --project-bg: #1c2025;
+      --project-border: #38434a;
     }
   }
   * { box-sizing: border-box; }
@@ -112,7 +116,7 @@
     border-top: 1px solid var(--rule); padding-top: 9px; margin: 9px 0 8px;
     font-size: 16px; line-height: 1.65;
   }
-  .item.full { margin-bottom: 5px; }
+  .item.full { margin-bottom: 0; }
   /* Simple rows */
   .row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
   .row .when { font: 500 14px/1.9 Inter, sans-serif; color: var(--muted); white-space: nowrap; }
@@ -150,6 +154,29 @@
   .role { line-height: 1.8; }
   .tags { font-family: inherit; }
   @media (max-width: 640px) { .wrap { padding: 30px 16px 48px; } h1 { font-size: 32px; } .item h3 { font-size: 18px; } }
+
+  /* Each research and project entry is visually separated as a complete card.
+     Images and descriptions belong to the same card rather than being detached. */
+  .project-card {
+    margin: 18px 0 32px;
+    padding: 22px 24px 24px;
+    border: 1px solid var(--project-border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    background: var(--project-bg);
+    box-shadow: 0 5px 18px rgba(24, 41, 53, 0.055);
+  }
+  .project-card .teaser { margin-bottom: 18px; }
+  .project-card .item { margin-bottom: 0; }
+  .project-card h3 { margin-bottom: 7px; }
+  .project-card .project-outcome { margin-bottom: 0 !important; }
+  .project-card .tags { margin-top: 12px; }
+  #research > .project-card:first-of-type,
+  #engineering > .project-card:first-of-type { margin-top: 20px; }
+  @media (max-width: 640px) {
+    .project-card { padding: 16px 16px 19px; margin: 14px 0 24px; border-radius: 10px; }
+    .project-card .teaser { margin-bottom: 14px; }
+  }
 </style>
 </head>
 <body><div class="wrap">
@@ -174,8 +201,7 @@
 </section>
 <section id="research">
 <h2>学术研究与论文成果</h2>
-<a class="teaser" href="../recast.png" rel="noopener" target="_blank"><img alt="RefGeo 方法流程：参考引导生成、三维 Cuboid 与投影面条件、Reliable-Syn 合成增强及标签校准" loading="lazy" src="../recast.png"/></a>
-<div class="item full research-item" id="refgeo"><div>
+<article class="project-card research-card"><a class="teaser" href="../recast.png" rel="noopener" target="_blank"><img alt="RefGeo 方法流程：参考引导生成、三维 Cuboid 与投影面条件、Reliable-Syn 合成增强及标签校准" loading="lazy" src="../recast.png"/></a><div class="item full research-item" id="refgeo"><div>
 <h3>RefGeo：面向单目三维检测的几何一致目标合成</h3>
 <p class="meta"><b>Rourou Chen</b>, Xiangyi Qin, Chenliang Wo, Jinping Wang, Xiaojun Tan<br/><span class="venue">IEEE Robotics and Automation Letters（RA-L）</span> · 第一作者 · 在审 · 2026.02—2026.10</p>
 <p class="project-line"><span class="field">研究问题</span>单目 3D 检测在稀缺距离、类别与观察视角状态下缺少训练样本，而普通二维数据增强往往难以保证目标姿态和三维标注一致。</p>
@@ -186,9 +212,9 @@
 <li><b>可靠数据构建：</b>围绕类别—距离—视角维度的稀疏状态定向采样，通过质量筛选与冻结的 3D 检测器重新校准生成目标的三维标注，用于 FCOS3D 训练。</li>
 </ol>
 <p class="project-outcome"><span class="field">实验成果</span>构建包含 <b>22,929 张增强图像及校准三维标注</b>的 Reliable-Syn，覆盖 8 类目标的稀疏状态。在 nuScenes 上，真实数据与 Reliable-Syn 联合微调 FCOS3D，相较于<b>等量真实数据重训练</b>，mAP / Rare-5 AP 分别提高 <b>1.242 / 1.053</b> 个百分点；相较于<b>二维 Copy-Paste</b>，分别提高 <b>1.074 / 1.261</b> 个百分点。</p>
-</div></div>
-<a class="teaser" href="../geoweatheredit.webp" rel="noopener" target="_blank"><img alt="GeoWeatherEdit 在自动驾驶场景下生成的雪、雨、雾图像对比" loading="lazy" src="../geoweatheredit.webp"/></a>
-<div class="item full research-item" id="geoweatheredit"><div>
+</div></div></article>
+
+<article class="project-card research-card"><a class="teaser" href="../geoweatheredit.webp" rel="noopener" target="_blank"><img alt="GeoWeatherEdit 在自动驾驶场景下生成的雪、雨、雾图像对比" loading="lazy" src="../geoweatheredit.webp"/></a><div class="item full research-item" id="geoweatheredit"><div>
 <h3>GeoWeatherEdit：几何一致实例合成与单步恶劣天气编辑</h3>
 <p class="meta">独立研究 · 2026.05—至今</p>
 <p class="project-line"><span class="field">研究问题</span>扩散天气编辑要让雨、雪、雾变化足够明显，同时避免车辆轮廓、道路边缘及关键视觉结构随生成方向发生漂移；单纯降低编辑强度又容易削弱天气效果。</p>
@@ -200,9 +226,9 @@
 <li><b>Newton 式残差修正：</b>针对 Cleanup 和 VAE 解码的非线性，在有限步更新后测量观测残差，重新计算局部 Jacobian 并执行一次最小范数补偿，得到修正潜变量后生成最终天气图像。</li>
 </ol>
 <p class="project-outcome"><span class="field">实验成果</span>完成<b>3 个机制可视化案例</b>及<b>约 150 个驾驶场景</b>的初步对照，Jacobian–Newton 方法在所比较方案中取得最佳背景边缘保持表现；在独立整理的<b>5 场景 × 3 天气</b>细分对照中，背景 Edge F1 为 <b>0.531</b>（组内最高），CLIP Direction 为 <b>0.162</b>（并列最高）。</p>
-</div></div>
-<a class="teaser" href="../merge_pipeline.png" rel="noopener" target="_blank"><img alt="LLM 多智能体匝道合流：环境感知工具、优先级规划、轨迹冲突校验和联合执行" loading="lazy" src="../merge_pipeline.png"/></a>
-<div class="item full research-item" id="cooperative-driving"><div>
+</div></div></article>
+
+<article class="project-card research-card"><a class="teaser" href="../merge_pipeline.png" rel="noopener" target="_blank"><img alt="LLM 多智能体匝道合流：环境感知工具、优先级规划、轨迹冲突校验和联合执行" loading="lazy" src="../merge_pipeline.png"/></a><div class="item full research-item" id="cooperative-driving"><div>
 <h3>安全约束 LLM 多智能体协同驾驶决策</h3>
 <p class="meta">独立研发 · 多智能体系统课程研究 · 2025.06</p>
 <p class="project-line"><span class="field">研究问题</span>高速匝道合流中，多辆网联自动驾驶车（CAV）与人驾车（HDV）竞争有限的合流间隙；各车独立生成动作容易忽略实时交通状态、协同意图和轨迹冲突。</p>
@@ -214,12 +240,24 @@
 <li><b>候选动作验证与联合执行：</b>LLM 排序加速、减速、保持及变道等候选动作，依次进行交通规则和轨迹冲突检查，选取首个可执行动作；联合执行后更新环境状态并进入下一轮决策。例如检测匝道车辆接近后，评估 <b>LANE_LEFT</b>、检查冲突并共享让行意图。</li>
 </ol>
 <p class="project-outcome"><span class="field">实验结果</span>完成与规则控制、虚拟队列及博弈论策略的仿真对照；在<b>8 车、三种 CAV 渗透率</b>的测试配置下，均实现 <b>100% 合流成功率</b>，以<b>5 米车间距离阈值</b>统计的潜在冲突事件为 <b>0</b>。</p>
-</div></div>
+</div></div></article>
+
 </section>
 <section id="engineering">
-<h2>应用研发与工程项目</h2>
-<a class="teaser" href="../agent_flow.png" rel="noopener" target="_blank"><img alt="南方电网多模态检查 Agent 流程：Qwen3-VL 预检、证据路由、领域规则诊断、可信校验及人工复核" loading="lazy" src="../agent_flow.png"/></a>
-<div class="item full applied-item" id="power-inspection"><div>
+<h2>重点项目经历</h2>
+<article class="project-card project-practice-card"><a class="teaser" href="../sensor2twin.png" rel="noopener" target="_blank"><img alt="真实道路 Gaussian 数字孪生场景：RGB、LiDAR 与 UAV 数据、多后端重建、ProjectManager、多 Agent 编辑及混合渲染" loading="lazy" src="../sensor2twin.png"/></a><div class="item full applied-item" id="scene-editing"><div>
+<h3>LLM 多 Agent 驱动的真实道路可控场景编辑系统</h3>
+<p class="meta">2024.09—2026.09 · 深圳市科技重大专项相关研发</p>
+<p class="project-line"><span class="field">项目背景</span>面向深圳市科技重大专项相关虚实场景库研发，将真实道路多源观测重建为可编辑的 Gaussian 数字孪生场景，用于生成可控的交通参与者、视角及天气变化。</p>
+<p class="project-line"><span class="field">本人职责</span>负责多源数据处理、Gaussian 后端适配、ProjectManager 与多 Agent 编排、共享 Scene State、几何执行和混合渲染，打通自然语言指令到多视角编辑结果的技术链路。</p>
+<ol class="project-steps">
+<li><b>多源数据处理与重建：</b>整理自采 RGB、LiDAR 及不同场景的 UAV 影像，完成标定、COLMAP 位姿、动态目标 Mask 和 3D Box 标注；适配 <b>3DGS / StreetGS / HGS</b>，通过 IPM 局部道路地图辅助编辑空间对齐。</li>
+<li><b>分层 Agent 任务编排：</b><b>自主设计 ProjectManager</b>，将插入、移除、视角切换、恢复和修改等语言操作结构化，协调 Camera、Removal、Asset、Motion 等 Agent 按依赖顺序执行。</li>
+<li><b>共享状态与几何约束：</b>以 <b>Scene State</b> 统一维护相机、车辆、坐标、轨迹及编辑历史；通过道路候选落点、相机投影、可见性和碰撞检查约束操作。</li>
+<li><b>后端无关混合渲染：</b>Gaussian 后端生成真实背景，Mask + Inpainting 实现目标视觉移除，Blender 渲染新增车辆，并集成天气背景编辑、粒子效果和左/中/右多相机输出。</li>
+</ol>
+<p class="project-outcome"><span class="field">交付成果</span>交付覆盖<b>多源重建 → 语言规划 → 分层执行 → 混合渲染</b>的可控场景编辑原型，完成公开 Waymo 场景车辆插入/视觉删除、雨雪雾变体及多视角阶段性演示。</p>
+</div></div></article><article class="project-card project-practice-card"><a class="teaser" href="../agent_flow.png" rel="noopener" target="_blank"><img alt="南方电网多模态检查 Agent 流程：Qwen3-VL 预检、证据路由、领域规则诊断、可信校验及人工复核" loading="lazy" src="../agent_flow.png"/></a><div class="item full applied-item" id="power-inspection"><div>
 <h3>南方电网合作课题｜电力现场知识驱动多模态诊断 Agent（子任务）</h3>
 <p class="meta">2026.10—2026.11 · 南方电网合作课题 · 子任务独立研发</p>
 <p class="project-line"><span class="field">项目背景</span>围绕电力用户智能用电检查任务二，针对现场照片拍摄不完整、设备部件混淆及缺乏规则依据导致的隐患误报，研发基于视觉证据的智能检查流程。</p>
@@ -232,21 +270,10 @@
 </ol>
 <p class="project-outcome"><span class="field">交付成果</span>交付电力现场多模态诊断 Agent 及 6 个业务接口。与<b>纯 Prompt 诊断方案</b>相比，在 8 类检查、225 条计分记录的固定评测集上，Precision 从 <b>85.07% 提升至 96.00%</b>，端到端 Recall 从 <b>48.72% 提升至 82.05%</b>，误报事件从 <b>10 降至 4</b>。</p>
 <div aria-label="项目技术标签" class="tags"><span>Qwen3-VL</span><span>Workflow Agent</span><span>领域知识增强</span><span>证据校验</span><span>FastAPI</span><span>工业 AI</span></div>
-</div></div>
-<a class="teaser" href="../sensor2twin.png" rel="noopener" target="_blank"><img alt="真实道路 Gaussian 数字孪生场景：RGB、LiDAR 与 UAV 数据、多后端重建、ProjectManager、多 Agent 编辑及混合渲染" loading="lazy" src="../sensor2twin.png"/></a>
-<div class="item full applied-item" id="scene-editing"><div>
-<h3>LLM 多 Agent 驱动的真实道路可控场景编辑系统</h3>
-<p class="meta">2024.09—2026.09 · 深圳市科技重大专项相关研发</p>
-<p class="project-line"><span class="field">项目背景</span>面向深圳市科技重大专项相关虚实场景库研发，将真实道路多源观测重建为可编辑的 Gaussian 数字孪生场景，用于生成可控的交通参与者、视角及天气变化。</p>
-<p class="project-line"><span class="field">本人职责</span>负责多源数据处理、Gaussian 后端适配、ProjectManager 与多 Agent 编排、共享 Scene State、几何执行和混合渲染，打通自然语言指令到多视角编辑结果的技术链路。</p>
-<ol class="project-steps">
-<li><b>多源数据处理与重建：</b>整理自采 RGB、LiDAR 及不同场景的 UAV 影像，完成标定、COLMAP 位姿、动态目标 Mask 和 3D Box 标注；适配 <b>3DGS / StreetGS / HGS</b>，通过 IPM 局部道路地图辅助编辑空间对齐。</li>
-<li><b>分层 Agent 任务编排：</b><b>自主设计 ProjectManager</b>，将插入、移除、视角切换、恢复和修改等语言操作结构化，协调 Camera、Removal、Asset、Motion 等 Agent 按依赖顺序执行。</li>
-<li><b>共享状态与几何约束：</b>以 <b>Scene State</b> 统一维护相机、车辆、坐标、轨迹及编辑历史；通过道路候选落点、相机投影、可见性和碰撞检查约束操作。</li>
-<li><b>后端无关混合渲染：</b>Gaussian 后端生成真实背景，Mask + Inpainting 实现目标视觉移除，Blender 渲染新增车辆，并集成天气背景编辑、粒子效果和左/中/右多相机输出。</li>
-</ol>
-<p class="project-outcome"><span class="field">交付成果</span>交付覆盖<b>多源重建 → 语言规划 → 分层执行 → 混合渲染</b>的可控场景编辑原型，完成公开 Waymo 场景车辆插入/视觉删除、雨雪雾变体及多视角阶段性演示。</p>
-</div></div>
+</div></div></article>
+
+
+
 </section>
 <section id="education">
 <h2>教育背景</h2>
