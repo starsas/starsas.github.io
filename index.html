@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rourou Chen</title>
-<meta name="description" content="Rourou Chen, M.Eng. student at Sun Yat-sen University, working on controllable scene generation and reliable 3D perception for autonomous driving.">
+<title>Rourou Chen | Generative Vision & Multimodal AI</title>
+<meta name="description" content="Rourou Chen, 2027 M.Eng. graduate at Sun Yat-sen University, seeking computer vision, generative AI, and multimodal agent engineering roles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -123,7 +123,7 @@
   <header>
     <div>
       <h1>Rourou Chen<span class="cn">陈柔柔</span></h1>
-      <p class="role">M.Eng. Student, School of Intelligent Systems Engineering<br>Sun Yat-sen University, Shenzhen</p>
+      <p class="role">M.Eng. Student (Class of 2027) · Generative Vision &amp; Multimodal AI<br>Sun Yat-sen University, Shenzhen</p>
       <div class="links">
         <a href="mailto:chenrr27@mail2.sysu.edu.cn">Email</a>
       </div>
@@ -132,29 +132,31 @@
 
   <section>
     <h2>About</h2>
-    <p>I am a third-year M.Eng. student at Sun Yat-sen University, advised by Prof. Xiaojun Tan. I received my B.Eng. in Intelligence Science and Technology from the same school in 2024.</p>
-    <p>My research is about building driving scenes that autonomous systems can be trained and tested on. I work on three connected steps: <b>reconstructing editable 3D scenes</b> from real sensor data, <b>generating the rare and adverse cases</b> that real data lacks while keeping their 3D labels reliable, and <b>using these scenes to evaluate and improve</b> perception and decision-making.</p>
-    <p class="callout">I am applying for <b>Ph.D. programs starting Fall 2027</b>. Feel free to reach out by email.</p>
+    <p>I am an M.Eng. student at <b>Sun Yat-sen University</b>, graduating in June 2027, and previously earned my B.Eng. in Intelligence Science and Technology there in 2024.</p>
+    <p>I develop <b>computer vision, generative AI, and multimodal agent systems</b> with an emphasis on turning research ideas into reliable, usable workflows. My experience includes geometry-controlled image generation for 3D perception (<b>RefGeo</b>), label-preserving adverse-weather editing (<b>GeoWeatherEdit</b>), an independently developed <b>Qwen3-VL-based inspection agent</b>, and language-driven editing of reconstructed 3D driving scenes. Across these projects, I work on model design, data pipelines, evaluation, structured reasoning, and system integration.</p>
+    <p class="callout">I am seeking <b>2027 new-graduate full-time opportunities</b> in <b>Computer Vision, Generative AI, Multimodal Agents, and AI Application Engineering</b>. I would be happy to connect with research and engineering teams.</p>
   </section>
 
   <section>
     <h2>Research Interests</h2>
     <ul class="interests">
-      <li><b>3D scene reconstruction and editing:</b> Gaussian-based digital twins built from real multi-sensor data, with the metric geometry needed to place and move objects.</li>
-      <li><b>Controllable generation for perception:</b> rare object states and adverse weather whose 3D labels can be checked and trusted.</li>
-      <li><b>Reliable autonomy:</b> stress-testing 3D perception, and LLM-based multi-agent decision-making under explicit safety checks.</li>
+      <li><b>Generative vision and reliable perception:</b> reference-guided diffusion, geometry-controllable object synthesis, long-tail data augmentation, and label-preserving image editing.</li>
+      <li><b>Multimodal agents and AI applications:</b> vision-language models, evidence-grounded reasoning, domain-rule constraints, state-driven workflows, and human-in-the-loop verification.</li>
+      <li><b>3D scene reconstruction and controllable simulation:</b> Gaussian Splatting, multi-sensor scene representations, geometry-constrained object editing, and language-driven task orchestration.</li>
     </ul>
   </section>
 
   <section>
     <h2>Publications</h2>
-    <a class="teaser" href="recast.png" target="_blank" rel="noopener"><img src="recast.png" alt="RECAST pipeline overview: coverage-guided allocation, reference-guided 3D generator, visual verification and relabeling, and detector training and stress testing" loading="lazy"></a>
+    <!-- Existing figure asset remains recast.png so the site will not lose its image. -->
+    <a class="teaser" href="recast.png" target="_blank" rel="noopener"><img src="recast.png" alt="RefGeo overview: reference-guided geometry-consistent synthesis, cuboid and face token conditioning, Reliable-Syn data augmentation, and frozen-detector label recalibration" loading="lazy"></a>
     <div class="item full">
       <div>
-        <h3>RECAST: Reference-Guided Calibrated Augmentation of Object States for Monocular 3D Detection</h3>
-        <p class="meta"><b>Rourou Chen</b>, Xiangyi Qin, Xiaojun Tan<sup>*</sup><br><span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>, under review &nbsp;·&nbsp; <sup>*</sup>corresponding author</p>
-        <p class="key"><b>Key problem</b>A generated vehicle often does not land exactly in the 3D box it was asked to fill, so that box cannot be trusted as its training label.</p>
-        <p class="desc">RECAST is a data engine for long-tail monocular 3D detection. Its generator separates what an object looks like from where it should appear: a reference crop supplies appearance through pooled image features, and the target 3D box supplies geometry through one overall cuboid token and six projected face tokens. Generation is directed toward sparse class, distance, and viewing-angle states. Each output is visually checked, and a frozen 3D detector re-estimates its box before it is used for training. RECAST follows commanded orientations more consistently than existing generators (yaw response gain <span class="num">0.665</span> vs. 0.554 for MObI). On nuScenes, <span class="num">22.9K</span> accepted synthetic instances improve FCOS3D by <span class="num">+1.2 mAP</span> and <span class="num">+1.1 Rare-5 AP</span> over matched real replay, and the synthetic objects reproduce the detection difficulty of real ones.</p>
+        <h3>RefGeo: Geometry-Consistent Object Synthesis for Monocular 3D Detection</h3>
+        <p class="meta"><b>Rourou Chen</b>, Xiangyi Qin, Chenliang Wo, Jinping Wang, Xiaojun Tan<br><span class="venue">IEEE Robotics and Automation Letters (RA-L)</span>, under review · Research: Feb. 2026 – Oct. 2026</p>
+        <p class="key"><b>Key problem</b>Rare distance–view configurations are costly to capture, while synthetic targets can drift from their commanded 3D poses and annotations.</p>
+        <p class="desc">RefGeo combines <b>RefGeo-Gen</b>, a reference-guided geometry-consistent synthesis model, with <b>Reliable-Syn</b>, a long-tail augmentation dataset. RefGeo-Gen uses global reference context and pooled patch moments to preserve object appearance while suppressing source-view layout; an overall cuboid token and six projected face tokens encode target-camera perspective. The pipeline selects underrepresented states, filters flawed generations, and recalibrates 3D annotations using a frozen 3D detector.</p>
+        <p class="desc">We constructed <b>Reliable-Syn</b>, a dataset of <span class="num">22,929</span> augmented images with calibrated 3D annotations, expanding the coverage of sparse states across <span class="num">eight object categories</span> and the dimensions of class, distance, and viewing angle. On <b>nuScenes</b>, FCOS3D jointly fine-tuned on real data and Reliable-Syn improved <b>mAP by <span class="num">1.242</span> points</b> and <b>Rare-5 AP by <span class="num">1.053</span> points</b> over an <b>equal-sized real-data retraining baseline</b>. Compared with conventional <b>2D Copy-Paste</b> augmentation, it improved mAP and Rare-5 AP by <span class="num">1.074</span> and <span class="num">1.261</span> points, respectively.</p>
       </div>
     </div>
   </section>
@@ -166,9 +168,9 @@
     <div class="item full">
       <div>
         <h3>GeoWeatherEdit: Geometry-First Adverse-Weather Augmentation</h3>
-        <p class="meta">May 2026 – present · ongoing</p>
-        <p class="key"><b>Key problem</b>A diffusion weather edit moves in a direction that knows nothing about scene geometry, so stronger snow, rain, or fog also shifts vehicles, barriers, and road edges, and the original labels no longer fit.</p>
-        <p class="desc">GeoWeatherEdit handles geometry before appearance. Object instances are built from SAM3D assets, checked for quality, and placed only where road region, ground contact, occupancy, and camera visibility allow. A frozen diffusion model (ChordEdit) then estimates a one-step weather direction in latent space, which is projected so that it no longer changes the instances' contours and spatial features, removing the part of the edit that would move object boundaries. A strength coefficient sets how far the projected edit goes, trading weather intensity against instance fidelity. In early experiments, the projection reduces the edit's change to instance features by about <span class="num">4&times;</span> while keeping most of the weather direction, and in a pilot comparison with WeatherEdit, DriveGEN, and standard ChordEdit, the pipeline best preserved background structure (edge F1 <span class="num">0.531</span>). Ablations and downstream 3D detection experiments are in progress.</p>
+        <p class="meta">May 2026 – present · ongoing research</p>
+        <p class="key"><b>Key problem</b>Adverse-weather generation should change weather appearance without corrupting scene geometry, object outlines, or existing 3D labels.</p>
+        <p class="desc">GeoWeatherEdit separates geometry construction from appearance transfer. It builds reusable object instances from SAM3D assets, screens them for quality, and enforces road placement, ground contact, occupancy, collision, and visibility constraints before compositing them into driving scenes. A training-free, one-step ChordEdit diffusion process then transfers snow, rain, or fog appearance without fine-tuning the base model. In an initial comparison across five driving scenes and three weather types, GeoWeatherEdit achieved the best background structure preservation (<span class="num">Edge F1 0.531</span>) and tied for the highest CLIP-direction alignment (<span class="num">0.162</span>). Instance-edge preservation remains a trade-off, and larger-scale ablations and downstream 3D-detection evaluation are ongoing.</p>
       </div>
     </div>
 
@@ -176,9 +178,9 @@
     <div class="item full">
       <div>
         <h3>Sensor-to-Twin: Editable Traffic Digital Twins from Real Multi-Sensor Data</h3>
-        <p class="meta">Sep. 2024 – present · Shenzhen Key Research Project</p>
+        <p class="meta">Sep. 2024 – Sep. 2026 · Shenzhen-funded virtual–real driving-scene research</p>
         <p class="key"><b>Key problem</b>A Gaussian reconstruction can look photorealistic yet lack the metric scale and scene structure needed to place and move objects in it.</p>
-        <p class="desc">Sensor-to-Twin reconstructs self-collected campus driving scenes with three Gaussian backends: camera only (3DGS), vehicle cameras plus LiDAR (Street Gaussians), and ground plus UAV images (HorizonGS). The pipeline covers calibration, dynamic-object masks, 3D box and lane annotation, and traces floating artifacts to a <span class="num">~90 ms</span> camera–LiDAR timing offset. Metric scale is recovered from lane geometry and inverse perspective mapping, so inserted vehicles respect lanes, collisions, and visibility. On top, an open-source LLM multi-agent editor is re-engineered to run on all three backends: a task planner splits a language instruction into edits, and specialized agents change the viewpoint, insert, remove, or move vehicles, and add rain, snow, or fog through a shared scene state. Edits are demonstrated on campus scenes and public driving datasets.</p>
+        <p class="desc">This project turns self-collected multi-view RGB and LiDAR observations into editable driving-scene prototypes using 3DGS, Street Gaussians, and HorizonGS-style backends. I handled camera and LiDAR calibration, COLMAP poses, dynamic-object masks, 3D boxes, and road geometry; the pipeline also identified an approximately <span class="num">90 ms</span> camera–LiDAR timing offset that contributed to reconstruction artifacts. I designed our <b>ProjectManager</b> task orchestration, shared <b>Scene State</b>, and geometry-constrained execution modules to translate language requests into vehicle insertion, visual removal, trajectory changes, and viewpoint edits. Gaussian backgrounds are combined with explicit vehicle assets rendered in Blender, while removals use image/video inpainting. Vehicle insertion and visual removal were demonstrated on public Waymo scenes, with further local road-map, multi-camera, and weather-editing prototypes. Global metric-scale alignment and cross-frame consistency remain areas for further improvement.</p>
       </div>
     </div>
 
@@ -189,6 +191,23 @@
         <p class="meta">Jun. 2025 · Independent project, Multi-Agent Systems course</p>
         <p class="key"><b>Key problem</b>An LLM can propose sensible driving actions, but in a multi-vehicle merge it needs real traffic information and a hard safety check before it acts.</p>
         <p class="desc">The project builds an on-ramp merge in HighwayEnv with connected and human-driven vehicles at 25%, 50%, and 75% connected-vehicle penetration. Connected vehicles decide in priority order. Each runs an LLM agent that queries legal actions, reachable lanes, nearby vehicles, and trajectory conflicts through tools, keeps the first action that passes rule and conflict checks, and shares it as an intent with the vehicles that decide next. In an 8-vehicle scenario it achieved a higher merge success rate than rule-based, virtual-queue, and game-theoretic baselines, with no potential conflicts, and every vehicle merged successfully at all three penetration rates.</p>
+      </div>
+    </div>
+
+    <div class="item full">
+      <div>
+        <h3>Knowledge-Driven Multimodal Agent for Power Equipment Inspection</h3>
+        <p class="meta">Oct. 2026 – Nov. 2026 · Independently developed subtask within a China Southern Power Grid research collaboration</p>
+        <p class="key"><b>Key problem</b>Inspection photos can be incomplete or ambiguous: a model must distinguish visible evidence from missing evidence, apply device-specific rules, and avoid unsupported fault diagnoses.</p>
+        <p class="desc">I developed a multimodal inspection agent that integrates visual understanding, domain knowledge, and state-driven workflow orchestration for power equipment inspection. Built on <b>Qwen3-VL-8B-Instruct</b>, the system employs a two-stage reasoning framework for image quality assessment, component localization, and anomaly diagnosis. It dynamically guides evidence collection, selects applicable inspection rules, and validates diagnostic findings against visual evidence. By combining multimodal reasoning with deterministic verification and human-in-the-loop review, the system improves diagnostic reliability, interpretability, and traceability. On a fixed development dataset covering eight inspection categories and 225 scored records, the optimized pipeline achieved <span class="num">96.0% precision</span> and <span class="num">82.05% end-to-end recall</span>. These are same-set development results, not independent test-set or production metrics.</p>
+        <div class="tags" aria-label="Project keywords">
+          <span>Multimodal Agents</span>
+          <span>Vision-Language Models</span>
+          <span>Knowledge-Augmented Reasoning</span>
+          <span>Workflow Orchestration</span>
+          <span>Human-in-the-Loop</span>
+          <span>Industrial AI</span>
+        </div>
       </div>
     </div>
   </section>
@@ -207,10 +226,10 @@
 
   <section>
     <h2>Beyond Research</h2>
-    <p>I play on the Sun Yat-sen University women's volleyball team: two-time champion of the Guangdong Provincial University Games (2021, 2025), Guangdong Provincial League Division A champion (2024), and National University League runner-up (2025). I also serve as deputy head of refereeing for the SYSU Shenzhen Volleyball Association.</p>
+    <p>I am a member of the Sun Yat-sen University women's volleyball team. Our achievements include two <b>Guangdong Provincial University Games championships (2021, 2025)</b>, two <b>Guangdong Provincial League Division A championships (2024, 2026)</b>, and a <b>National University Volleyball League runner-up finish (2025)</b>. I also serve as deputy head of refereeing for the SYSU Shenzhen Volleyball Association.</p>
   </section>
 
-  <footer>Last updated: October 2026</footer>
+  <footer>Last updated: December 23, 2026</footer>
 </div>
 </body>
 </html>
