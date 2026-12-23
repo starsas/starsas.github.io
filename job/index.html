@@ -191,27 +191,29 @@
 <div class="item full research-item" id="geoweatheredit"><div>
 <h3>GeoWeatherEdit：几何一致实例合成与单步恶劣天气编辑</h3>
 <p class="meta">独立研究 · 2026.05—至今</p>
-<p class="project-line"><span class="field">研究问题</span>雨、雪、雾生成需要显著的天气变化，同时尽量保持车辆、施工设施、道路边缘及检测标注的几何一致性。</p>
-<p class="project-line"><span class="field">方法与贡献</span>将高质量三维实例合成与免训练单步扩散天气迁移解耦，构建面向标签保持的数据生成流程。</p>
+<p class="project-line"><span class="field">研究问题</span>扩散天气编辑要让雨、雪、雾变化足够明显，同时避免车辆轮廓、道路边缘及关键视觉结构随生成方向发生漂移；单纯降低编辑强度又容易削弱天气效果。</p>
+<p class="project-line"><span class="field">方法与贡献</span>研究几何一致实例构造与单步天气迁移，并进一步设计<b>基于视觉观测的 Jacobian 零空间投影 + Newton-style Correction</b>，在潜空间选择性约束影响场景结构的编辑分量。</p>
 <ol class="project-steps">
-<li><b>SAM3D 实例资产构建：</b>提取车辆、路障等可复用实例，检查掩码边界、类别、尺寸、姿态和重复资产，并整理三维属性。</li>
-<li><b>几何一致场景合成：</b>结合目标 3D Box、道路及地面约束、BEV 占用、碰撞、遮挡和相机投影可见性，筛选合理实例放置位置。</li>
-<li><b>单步天气生成与评测：</b>采用 ChordEdit 免训练 one-step diffusion transport 生成雨、雪、雾变体，并与 Standard ChordEdit、WeatherEdit、DriveGEN 比较天气效果和结构保持。</li>
+<li><b>几何一致场景输入：</b>使用 SAM3D 整理车辆、路障等可复用实例，结合 3D Box、地面接触、道路/BEV 占用、遮挡与投影可见性构建几何合理的合成场景，作为天气增强的数据基础。</li>
+<li><b>单步编辑与可微视觉观测：</b>利用 ChordEdit 获取潜空间天气方向 <b>u</b>；将目标天气 Cleanup、VAE 解码和<b>冻结 DINOv2-Large</b> 串成观测链，在保护 Mask 内池化视觉特征，并以固定投影压缩为 <b>4 维结构观测 G(z)</b>。</li>
+<li><b>Jacobian 零空间投影：</b>计算观测对潜变量的 Jacobian，用 Moore–Penrose 伪逆去除 <b>u</b> 中引起保护特征一阶变化的分量，保留更符合结构约束的天气更新方向，而非整体降低生成强度。</li>
+<li><b>Newton 式残差修正：</b>针对 Cleanup 和 VAE 解码的非线性，在有限步更新后测量观测残差，重新计算局部 Jacobian 并执行一次最小范数补偿，得到修正潜变量后生成最终天气图像。</li>
 </ol>
-<p class="project-outcome"><span class="field">实验成果</span>在 <b>5 个驾驶场景 × 3 类天气</b>的对照实验中，背景 Edge F1 达到 <b>0.531</b>（该组最高），CLIP Direction 达到 <b>0.162</b>（并列最高）。</p>
+<p class="project-outcome"><span class="field">实验成果</span>完成<b>3 个机制可视化案例</b>及<b>约 150 个驾驶场景</b>的初步对照，Jacobian–Newton 方法在所比较方案中取得最佳背景边缘保持表现；在独立整理的<b>5 场景 × 3 天气</b>细分对照中，背景 Edge F1 为 <b>0.531</b>（组内最高），CLIP Direction 为 <b>0.162</b>（并列最高）。</p>
 </div></div>
 <a class="teaser" href="../merge_pipeline.png" rel="noopener" target="_blank"><img alt="LLM 多智能体匝道合流：环境感知工具、优先级规划、轨迹冲突校验和联合执行" loading="lazy" src="../merge_pipeline.png"/></a>
 <div class="item full research-item" id="cooperative-driving"><div>
 <h3>安全约束 LLM 多智能体协同驾驶决策</h3>
 <p class="meta">独立研发 · 多智能体系统课程研究 · 2025.06</p>
-<p class="project-line"><span class="field">研究问题</span>在联网自动车（CAV）与人驾车辆（HDV）混合的高速匝道合流场景中，LLM 决策需要真实交通状态、车辆协同机制和显式轨迹安全约束。</p>
-<p class="project-line"><span class="field">方法与贡献</span>基于 HighwayEnv 设计工具增强的 LLM 协同决策流程，结合优先级调度、车辆意图共享和动作安全校验。</p>
+<p class="project-line"><span class="field">研究问题</span>高速匝道合流中，多辆网联自动驾驶车（CAV）与人驾车（HDV）竞争有限的合流间隙；各车独立生成动作容易忽略实时交通状态、协同意图和轨迹冲突。</p>
+<p class="project-line"><span class="field">方法与贡献</span>独立设计<b>工具增强的 LLM 多车协同决策闭环</b>，负责 Prompt 与环境工具、优先级调度、CAV 意图共享和规则/预测轨迹检查，将语言决策转化为可执行的驾驶动作。</p>
 <ol class="project-steps">
-<li><b>混合交通仿真：</b>搭建 8 车匝道合流场景，设置 CAV 渗透率 25% / 50% / 75%，模拟混合交通参与者行为。</li>
-<li><b>工具增强规划：</b>向 LLM 提供合法动作、可达车道、周边车辆状态和候选轨迹冲突检查 4 类环境工具。</li>
-<li><b>协同与约束执行：</b>按匝道合流优先级安排决策顺序，向后续 CAV 共享已确定的动作意图，再以交通规则和预测轨迹冲突筛选动作。</li>
+<li><b>混合交通建模：</b>基于 HighwayEnv 构建<b>两条主路车道 + 一条合流匝道</b>的 8 车场景；CAV 由 LLM Agent 控制，HDV 使用 IDM 跟驰模型，设置 <b>25% / 50% / 75%</b> 的 CAV 渗透率。</li>
+<li><b>环境工具增强推理：</b>为 LLM 设计<b>合法动作查询、可达车道判断、邻车状态感知、预测轨迹冲突检查</b>四类工具，按“动作可用性 → 车道可达性 → 周围车辆 → 轨迹冲突”的顺序提供实时决策依据。</li>
+<li><b>优先级协同与意图共享：</b>构建<b>匝道 CAV → 合流区主路 CAV → 其他 CAV</b>的顺序决策队列；将已确认的动作意图传递给后续 Agent，帮助其他车辆预留间隙并减少相互矛盾的操作。</li>
+<li><b>候选动作验证与联合执行：</b>LLM 排序加速、减速、保持及变道等候选动作，依次进行交通规则和轨迹冲突检查，选取首个可执行动作；联合执行后更新环境状态并进入下一轮决策。例如检测匝道车辆接近后，评估 <b>LANE_LEFT</b>、检查冲突并共享让行意图。</li>
 </ol>
-<p class="project-outcome"><span class="field">实验成果</span>在三种 CAV 渗透率的 8 车测试场景中，均取得 <b>100% 合流成功率</b>，基于 5 米阈值统计的潜在冲突事件为 <b>0</b>。</p>
+<p class="project-outcome"><span class="field">实验结果</span>完成与规则控制、虚拟队列及博弈论策略的仿真对照；在<b>8 车、三种 CAV 渗透率</b>的测试配置下，均实现 <b>100% 合流成功率</b>，以<b>5 米车间距离阈值</b>统计的潜在冲突事件为 <b>0</b>。</p>
 </div></div>
 </section>
 <section id="engineering">
